@@ -149,6 +149,11 @@ button.mp-row{cursor:pointer}button.mp-row:hover,button.mp-row:focus-visible{bor
 @media (max-width:640px){.mp-top{grid-template-columns:1fr}.mp-big{text-align:left;font-size:26px}.mp-svg .t1{font-size:17px}.mp-svg .t2{font-size:15px}}
 @media print{.mp-search,.mp-seg,.mp-nav,.mp-flags summary::marker{display:none}.mp-flags[open] .mp-flag{break-inside:avoid}.mp-row{break-inside:avoid}}
 /* SEEC 50001 */
+.sx-yr{min-width:120px}.sx-kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:10px;margin:12px 0}
+.sx-kpi{border:1px solid var(--line);border-radius:10px;padding:12px 14px;display:grid;gap:2px}.sx-kpi span{font-size:13px;font-weight:600}.sx-kpi b{font-size:30px;line-height:1.1;color:var(--brand);font-variant-numeric:tabular-nums}.sx-kpi small{color:var(--mute);font-size:12px}
+.sx-kpi.bad{border-color:#fda29b;background:var(--stopbg)}.sx-kpi.bad b{color:var(--stop)}
+.sx-det{margin-top:12px}.sx-det summary{cursor:pointer;font-weight:600;padding:6px 0}
+
 .sx-head{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;flex-wrap:wrap}.sx-head h2{margin:2px 0 6px}.sx-head p{max-width:70ch;margin:0}
 .sx-big{text-align:right}.sx-big b{display:block;font-size:40px;line-height:1;color:var(--brand)}.sx-big span{font-size:13px;color:var(--mute)}.sx-big small{display:block;color:var(--mute)}
 .sx-bar{display:flex;height:8px;border-radius:4px;background:#eef0f3;overflow:hidden;margin-top:6px}.sx-bar i{display:block;height:100%;background:var(--brand2)}.sx-bar i.p{background:#84caa8}.sx-bar.big{height:12px;border-radius:6px;margin:12px 0}
@@ -185,7 +190,8 @@ button.mp-row{cursor:pointer}button.mp-row:hover,button.mp-row:focus-visible{bor
 <main id="app"><div class="card">Loading…</div></main>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
 <script src="map.js?v=2"></script>
-<script src="seec.js?v=1"></script>
+<script src="seec.js?v=2"></script>
+<script src="seec_report.js?v=1"></script>
 <script>
 const SUPA_URL = 'https://tlxljdgkimbcilvhoeji.supabase.co';
 const SUPA_KEY = 'sb_publishable_ZlFm2ADrcnUO0BKDq6qCiA_L0L-Wn8v';

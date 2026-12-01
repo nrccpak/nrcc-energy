@@ -40,13 +40,14 @@ const seecToday = () => new Date().toISOString().slice(0, 10);
 const seecDate = d => d ? new Date(d + 'T00:00:00').toLocaleDateString('en-GB', { day: '2-digit', month: 'short', year: 'numeric' }) : '—';
 
 async function seecLoad() {
-  const [tasks, st, items, files] = await Promise.all([
+  const [tasks, st, items, files, base] = await Promise.all([
     fetch('seec_tasks.json?v=1').then(r => r.json()),
     q(sb.from('enms_task_status').select('*').order('task_no')),
     q(sb.from('enms_item').select('*').eq('archived', false).order('id')),
-    q(sb.from('enms_file').select('*').eq('archived', false).order('id'))
+    q(sb.from('enms_file').select('*').eq('archived', false).order('id')),
+    q(sb.from('seec_year').select('data').eq('year', 2024).maybeSingle())
   ]);
-  SEEC = { tasks, st: Object.fromEntries(st.map(s => [s.task_no, s])), items, files };
+  SEEC = { tasks, st: Object.fromEntries(st.map(s => [s.task_no, s])), items, files, baseline: base?.data?.baseline || null };
 }
 
 async function seecView(h) {
@@ -55,7 +56,7 @@ async function seecView(h) {
   try { await seecLoad(); } catch (e) { app.innerHTML = topNav('seec') + `<div class="card"><p class="neg">Could not load the EnMS: ${esc(e.message || e)}</p></div>`; return; }
   const parts = h.split('/');
   const sub = parts[1] || 'overview';
-  const tabs = [['overview', 'Overview'], ['tasks', '25 tasks'], ['registers', 'Registers'], ['docs', 'Documents']];
+  const tabs = [['overview', 'Overview'], ['tasks', '25 tasks'], ['registers', 'Registers'], ['docs', 'Documents'], ['report', 'SEEC report']];
   const cur = sub === 'task' ? 'tasks' : sub === 'reg' ? 'registers' : sub;
   app.innerHTML = topNav('seec') + `<div class="tabs">${tabs.map(([k, l]) => `<button class="${cur === k ? 'on' : ''}" onclick="location.hash='seec/${k}'">${l}</button>`).join('')}</div><div id="sx"></div>`;
   const P = $('#sx');
@@ -64,6 +65,7 @@ async function seecView(h) {
   if (sub === 'tasks') return seecTasks(P);
   if (sub === 'registers') return seecRegisters(P);
   if (sub === 'docs') return seecDocs(P);
+  if (sub === 'report') return seecReport(P, parts[2]);
   seecOverview(P);
 }
 
@@ -97,6 +99,7 @@ function seecReadiness() {
     ['Management review in the last 12 months', seecItems('reviews').some(i => (i.data.date || '') >= yearAgo), '', 'seec/reg/reviews'],
     [`SEEC: two certified trainings in ${year}`, certs.length >= 2, `${certs.length} of 2`, 'seec/reg/training'],
     ['SEEC: energy audit covering ≥90% of energy', audits.some(i => i.data.kind?.startsWith('Energy audit') && Number(i.data.coverage) >= 90), '', 'seec/reg/audits'],
+    ['Energy Performance Report: 2024 baseline entered', !!(SEEC.baseline && SEEC.baseline.spc), '', 'seec/report'],
     ['SEEC: improvement plan (opportunities with savings)', seecItems('opportunities').some(i => Number(i.data.savings_kwh) > 0 || Number(i.data.savings_mmbtu) > 0), `${seecItems('opportunities').length} items`, 'seec/reg/opportunities']
   ];
 }
@@ -129,7 +132,7 @@ function seecOverview(P) {
     <div class="sx-secs">${sec}</div></div>
   <div class="card"><h2>Declaration readiness · ${ok} of ${R.length}</h2>
     <div class="sx-ready">${R.map(([l, k, n, href]) => `<button onclick="location.hash='${href}'" class="${k ? 'ok' : 'no'}"><span class="sx-tick">${k ? '✓' : '·'}</span><span>${esc(l)}</span><small>${esc(n)}</small></button>`).join('')}</div>
-    <p class="muted">The yearly Energy Performance Report (SEEC KPIs vs the 2024 baseline) is added in the next phase.</p></div>
+    <p class="muted">The SEEC report tab calculates the yearly KPIs, the power balance and the Energy Performance Report against the 2024 baseline.</p></div>
   <div class="card"><h2>Due in the next 30 days</h2>${due.length ? `<div class="sx-due">${due.map(x => `<button onclick="location.hash='${x.href}'" class="${x.late ? 'late' : ''}"><b>${seecDate(x.d)}</b><span>${esc(x.text)}</span>${x.late ? '<small>overdue</small>' : ''}</button>`).join('')}</div>` : '<p class="muted">Nothing due.</p>'}</div>`;
 }
 
@@ -193,9 +196,9 @@ function seecAppEvidence(no) {
   const ev = {
     8: [['Monthly meter readings, meter changes and reasons', 'Every month in the app (Power plant and Plant meters tabs)', ''], ['Documented calculation rules and estimates', 'Rules screen (every rule with its reason and date)', 'rules'], ['Change log of every correction', 'History screen', 'history']],
     9: [['Energy balance down to each meter', 'Energy map tab of any month', '']],
-    11: [['kWh/t per process and per product, with the expected-energy yardstick', 'Report tab of each month, Trends screen', 'trends']],
+    11: [['SEEC KPIs by section and the Energy Performance Report', 'SEEC report tab', 'seec/report'], ['kWh/t per process and per product, with the expected-energy yardstick', 'Report tab of each month, Trends screen', 'trends']],
     20: [['Automatic checks per month (STOP / warning)', 'Checks tab of each month', '']],
-    21: [['Monthly EnPI values and trends', 'Trends screen', 'trends'], ['Flags for substation and feeder gaps', 'Energy map tab · points to look at', '']]
+    21: [['Yearly EnPI vs 2024 baseline (Energy Performance Report)', 'SEEC report tab', 'seec/report'], ['Monthly EnPI values and trends', 'Trends screen', 'trends'], ['Flags for substation and feeder gaps', 'Energy map tab · points to look at', '']]
   }[no];
   if (!ev) return '';
   return `<div class="card"><h2>Evidence already in this app</h2><div class="sx-regs">${ev.map(([a, b, h]) => `<button ${h ? `onclick="location.hash='${h}'"` : 'onclick="location.hash=\'\'"'}><b>${esc(a)}</b><small>${esc(b)}</small></button>`).join('')}</div></div>`;
