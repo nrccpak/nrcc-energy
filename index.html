@@ -148,6 +148,36 @@ button.mp-row{cursor:pointer}button.mp-row:hover,button.mp-row:focus-visible{bor
 .mp-nav{margin-top:14px}
 @media (max-width:640px){.mp-top{grid-template-columns:1fr}.mp-big{text-align:left;font-size:26px}.mp-svg .t1{font-size:17px}.mp-svg .t2{font-size:15px}}
 @media print{.mp-search,.mp-seg,.mp-nav,.mp-flags summary::marker{display:none}.mp-flags[open] .mp-flag{break-inside:avoid}.mp-row{break-inside:avoid}}
+/* SEEC 50001 */
+.sx-head{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;flex-wrap:wrap}.sx-head h2{margin:2px 0 6px}.sx-head p{max-width:70ch;margin:0}
+.sx-big{text-align:right}.sx-big b{display:block;font-size:40px;line-height:1;color:var(--brand)}.sx-big span{font-size:13px;color:var(--mute)}.sx-big small{display:block;color:var(--mute)}
+.sx-bar{display:flex;height:8px;border-radius:4px;background:#eef0f3;overflow:hidden;margin-top:6px}.sx-bar i{display:block;height:100%;background:var(--brand2)}.sx-bar i.p{background:#84caa8}.sx-bar.big{height:12px;border-radius:6px;margin:12px 0}
+.sx-secs{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px}
+.sx-sec{display:grid;grid-template-columns:1fr auto;gap:2px 8px;text-align:left;border:1px solid var(--line);background:#fff;border-radius:9px;padding:10px 12px;cursor:pointer;font:inherit;color:var(--ink)}.sx-sec span:first-child{font-size:13px;font-weight:600}.sx-sec .sx-bar{grid-column:1/-1}.sx-sec small{grid-column:1/-1;color:var(--mute);font-size:12px}
+.sx-ready,.sx-due,.sx-regs{display:grid;gap:6px}.sx-regs{grid-template-columns:repeat(auto-fit,minmax(230px,1fr))}
+.sx-ready button,.sx-due button,.sx-regs button{display:grid;grid-template-columns:auto 1fr auto;gap:10px;align-items:center;text-align:left;border:1px solid var(--line);background:#fff;border-radius:9px;padding:10px 12px;min-height:46px;cursor:pointer;font:inherit;color:var(--ink)}
+.sx-regs button{grid-template-columns:1fr}.sx-regs small{color:var(--mute);font-size:12px}
+.sx-ready small,.sx-due small{color:var(--mute);font-size:12px;white-space:nowrap}
+.sx-tick{width:24px;height:24px;border-radius:50%;display:grid;place-items:center;font-weight:700;background:#f2f4f7;color:var(--mute)}.sx-ready .ok .sx-tick{background:var(--okbg);color:var(--ok)}
+.sx-due button.late{border-color:#fda29b;background:var(--stopbg)}.sx-due button.late small{color:var(--stop);font-weight:600}.sx-due b{font-size:13px;white-space:nowrap}
+.sx-tasks{display:grid;gap:6px}.sx-tasks button{display:grid;grid-template-columns:auto 1fr auto;gap:12px;align-items:center;text-align:left;border:1px solid var(--line);background:#fff;border-radius:9px;padding:10px 12px;min-height:56px;cursor:pointer;font:inherit;color:var(--ink)}
+.sx-tasks button:hover,.sx-regs button:hover,.sx-ready button:hover,.sx-due button:hover,.sx-sec:hover{border-color:var(--ink)}
+.sx-no{width:32px;height:32px;border-radius:8px;display:grid;place-items:center;background:#eef6f1;color:var(--brand);font-weight:700}
+.sx-tt b{display:block;font-size:14px}.sx-tt small,.sx-rt small{color:var(--mute);font-size:12px}.sx-rt{text-align:right;display:grid;gap:3px;justify-items:end}
+.pill.sx-not_started{background:#f2f4f7;color:#475467}.pill.sx-in_progress{background:var(--warnbg);color:var(--warn)}.pill.sx-complete{background:var(--okbg);color:var(--ok)}
+.pill.sx-d-draft{background:#f2f4f7;color:#475467}.pill.sx-d-approved{background:var(--okbg);color:var(--ok)}.pill.sx-d-obsolete{background:var(--stopbg);color:var(--stop)}
+.sx-note{background:#eef6f1;border-radius:8px;padding:10px 12px;margin:8px 0 4px;font-size:14px}.sx-note b{color:var(--brand);margin-right:6px}
+.sx-steps{margin:0;padding-left:22px}.sx-steps li{margin:6px 0}
+.sx-recs{display:grid;gap:6px}.sx-rec{border:1px solid var(--line);border-radius:9px;padding:10px 12px;display:grid;gap:6px}.sx-rec.done{background:#f6fbf8;border-color:#a6dcc0}
+.sx-chk{display:flex;gap:10px;align-items:flex-start;margin:0;color:var(--ink);font-size:14px}.sx-chk input{width:20px;height:20px;margin-top:1px;flex:none}
+.sx-ev{display:flex;gap:8px;flex-wrap:wrap;align-items:center;padding-left:30px}.sx-ev select{width:auto;max-width:100%;font-size:13px;padding:6px 8px}
+.sx-link,.sx-back{border:0;background:none;color:var(--info);padding:0;font:inherit;font-size:13px;cursor:pointer;text-decoration:underline}
+.sx-formbox{border:1px solid var(--line);border-radius:10px;padding:14px;margin:10px 0;background:#fcfcfd}.sx-formbox h3{margin-top:4px}
+.sx-wide{grid-column:1/-1}.sx-form{margin-top:8px}
+.sx-tab td{vertical-align:top}
+@media (max-width:640px){.sx-big{text-align:left}.sx-tasks button{grid-template-columns:auto 1fr}.sx-rt{grid-column:2;justify-items:start;text-align:left}
+ .sx-tab thead{display:none}.sx-tab tr{display:grid;padding:8px 0;border-bottom:1px solid var(--line)}.sx-tab td{border:0;padding:3px 0;display:flex;gap:8px}.sx-tab td::before{content:attr(data-l);flex:0 0 8.5em;color:var(--mute);font-size:12px}.sx-tab td:last-child::before{content:''}.sx-ev{padding-left:0}}
+@media print{.sx-ev select,.sx-formbox .actions{display:none}}
 </style>
 </head>
 <body>
@@ -155,6 +185,7 @@ button.mp-row{cursor:pointer}button.mp-row:hover,button.mp-row:focus-visible{bor
 <main id="app"><div class="card">Loading…</div></main>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
 <script src="map.js?v=2"></script>
+<script src="seec.js?v=1"></script>
 <script>
 const SUPA_URL = 'https://tlxljdgkimbcilvhoeji.supabase.co';
 const SUPA_KEY = 'sb_publishable_ZlFm2ADrcnUO0BKDq6qCiA_L0L-Wn8v';
@@ -207,6 +238,7 @@ function route() {
   if (h.startsWith('trends')) return trendsView();
   if (h === 'rules') return rulesView();
   if (h === 'history') return historyView();
+  if (h === 'seec' || h.startsWith('seec/')) return seecView(h);
   homeView();
 }
 
@@ -487,7 +519,7 @@ function bindActions() {
 // ================= shared helpers for report / trends / rules / history =================
 function topNav(active) {
   const b = (k, l, h) => `<button class="${active === k ? 'on' : ''}" onclick="location.hash='${h}'">${l}</button>`;
-  return `<nav class="top noprint">${b('home', 'Months', '')}${b('trends', 'Trends', 'trends')}${b('rules', 'Rules', 'rules')}${b('history', 'History', 'history')}</nav>`;
+  return `<nav class="top noprint">${b('home', 'Months', '')}${b('trends', 'Trends', 'trends')}${b('rules', 'Rules', 'rules')}${b('history', 'History', 'history')}${b('seec', 'SEEC 50001', 'seec')}</nav>`;
 }
 function loadScript(src) {
   return new Promise((res, rej) => { if (document.querySelector(`script[src="${src}"]`)) return res(); const e = document.createElement('script'); e.src = src; e.onload = res; e.onerror = rej; document.head.appendChild(e); });
