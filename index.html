@@ -105,12 +105,56 @@ details.rule summary .val{font-weight:700;font-variant-numeric:tabular-nums}
   table.months .hide-s{display:none}
 }
 @media (min-width:641px){.row .lab{display:none}}
+/* energy map */
+.mp{--l1:#c2501a;--l1b:#fdeee5;--l2:#0d7268;--l2b:#e2f4f1;--cm:#7a5c00;--cmb:#fbf3dc;--pk:#5b45b0;--pkb:#efebfb;--ut:#475467;--utb:#f2f4f7;--pp:#344054;--ppb:#eef0f3}
+.mp-head{display:flex;justify-content:space-between;align-items:flex-start;gap:10px;flex-wrap:wrap;margin-bottom:8px}.mp-head h2{margin:0}
+.mp-seg{display:inline-flex;border:1px solid var(--line);border-radius:999px;padding:3px;background:#f9fafb}
+.mp-seg button{border:0;background:none;border-radius:999px;padding:8px 14px;font-size:14px;min-height:38px;cursor:pointer;color:var(--ink)}
+.mp-seg button.on{background:var(--brand);color:#fff}
+.mp-chk{border-radius:8px;padding:8px 11px;font-size:13px;margin:8px 0}.mp-chk.ok{background:var(--okbg);color:var(--ok)}.mp-chk.warn{background:var(--warnbg);color:var(--warn)}
+.mp-flags{margin:6px 0 4px;font-size:14px}.mp-flags summary{cursor:pointer;color:var(--stop);font-weight:600;padding:6px 0}
+.mp-flag{display:block;width:100%;text-align:left;border:0;border-radius:8px;padding:9px 11px;margin:5px 0;font-size:13px;cursor:pointer;background:var(--stopbg);color:var(--stop)}.mp-flag.amber{background:var(--warnbg);color:var(--warn)}
+.mp-search{margin:8px 0 4px}.mp-search input{font-size:16px}
+.mp-svg{display:block;width:100%;height:auto;margin-top:10px;color:#98a2b3}
+.mp-ln{fill:none;stroke:currentColor;stroke-width:1.4;marker-end:url(#mpA)}.mp-dash{stroke-dasharray:3 3;stroke:var(--l2)}
+.mp-box{cursor:pointer}.mp-box rect{stroke-width:1.2}.mp-box:hover rect,.mp-box:focus rect{stroke-width:2.4}.mp-box:focus{outline:none}
+.mp-box text{text-anchor:middle;dominant-baseline:central}.mp-box .t1{font-size:15px;font-weight:600}.mp-box .t2{font-size:13px}
+.mp-box.c-l1 rect{fill:var(--l1b);stroke:var(--l1)}.mp-box.c-l1 text{fill:var(--l1)}.mp-box.c-l2 rect{fill:var(--l2b);stroke:var(--l2)}.mp-box.c-l2 text{fill:var(--l2)}
+.mp-box.c-cm rect{fill:var(--cmb);stroke:var(--cm)}.mp-box.c-cm text{fill:var(--cm)}.mp-box.c-pp rect{fill:var(--ppb);stroke:var(--pp)}.mp-box.c-pp text{fill:var(--pp)}
+.mp-note{margin:6px 0 0}
+.mp-kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin-top:10px}
+.mp-kpi{display:flex;flex-direction:column;align-items:flex-start;gap:2px;border:1px solid var(--line);border-radius:10px;padding:12px 14px;background:#fff;cursor:pointer;text-align:left;font:inherit;color:var(--ink);border-left-width:1px}
+.mp-kpi b{font-size:28px;line-height:1.1;font-variant-numeric:tabular-nums}.mp-kpi small{color:var(--mute)}
+.mp-kpi.c-l1 b{color:var(--l1)}.mp-kpi.c-l2 b{color:var(--l2)}.mp-kpi:hover{border-color:var(--ink)}
+.mp-crumbs{display:flex;flex-wrap:wrap;align-items:center;gap:4px;margin-bottom:12px;font-size:13px;color:var(--mute)}
+.mp-crumbs button{border:1px solid var(--line);background:#fff;border-radius:999px;padding:5px 11px;min-height:32px;font-size:13px;cursor:pointer;color:var(--ink)}
+.mp-crumbs button[aria-current]{background:var(--ink);color:#fff;border-color:var(--ink)}
+.mp-top{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:12px;align-items:start}.mp-top h2{margin:0 0 2px}
+.mp-code{font-size:12px;font-weight:600;background:#f2f4f7;border-radius:6px;padding:2px 7px;vertical-align:middle;color:var(--mute)}
+.mp-big{font-size:30px;font-weight:700;line-height:1.1;text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}.mp-big small{font-size:14px;font-weight:500;color:var(--mute)}
+.mp-plain{margin:10px 0;max-width:70ch}
+.mp-math{background:#f6f7f9;border:1px solid var(--line);border-radius:8px;padding:10px 12px;margin:10px 0;font-size:14px;font-variant-numeric:tabular-nums;overflow-x:auto}
+.mp-rows{display:grid;gap:6px}
+.mp-row{position:relative;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:3px 12px;align-items:center;width:100%;text-align:left;font:inherit;color:var(--ink);background:#fff;border:1px solid var(--line);border-radius:9px;padding:10px 30px 10px 12px;min-height:52px}
+button.mp-row{cursor:pointer}button.mp-row:hover,button.mp-row:focus-visible{border-color:var(--ink);outline:none}
+.mp-row.red{border-color:#fda29b;background:var(--stopbg)}
+.mp-n{font-weight:600;font-size:14px}.mp-v{font-weight:600;white-space:nowrap;text-align:right;font-variant-numeric:tabular-nums}.mp-v small{font-weight:400;color:var(--mute);font-size:12px}
+.mp-s{grid-column:1/-1;color:var(--mute);font-size:12px}
+.mp-bar{grid-column:1/-1;height:6px;border-radius:3px;background:#eef0f3;overflow:hidden}.mp-bar i{display:block;height:100%;border-radius:3px;background:var(--pp)}
+.mp-row.c-l1 .mp-bar i{background:var(--l1)}.mp-row.c-l2 .mp-bar i{background:var(--l2)}.mp-row.c-cm .mp-bar i{background:var(--cm)}.mp-row.c-pk .mp-bar i{background:var(--pk)}.mp-row.c-ut .mp-bar i{background:var(--ut)}
+.mp-go{position:absolute;right:11px;top:50%;transform:translateY(-50%);color:var(--mute);font-size:20px}
+.mp-tag{display:inline-block;font-size:11px;font-weight:500;border-radius:999px;padding:1px 7px;background:#f2f4f7;color:var(--mute);margin-left:4px;white-space:nowrap}.mp-tag.red{background:var(--stopbg);color:var(--stop)}
+.mp-link{display:block;width:100%;text-align:left;border:1px solid var(--line);background:#fff;border-radius:8px;padding:9px 11px;margin:5px 0;font-size:13px;cursor:pointer;color:var(--info)}
+.mp-nav{margin-top:14px}
+@media (max-width:640px){.mp-top{grid-template-columns:1fr}.mp-big{text-align:left;font-size:26px}.mp-svg .t1{font-size:17px}.mp-svg .t2{font-size:15px}}
+@media print{.mp-search,.mp-seg,.mp-nav,.mp-flags summary::marker{display:none}.mp-flags[open] .mp-flag{break-inside:avoid}.mp-row{break-inside:avoid}}
 </style>
 </head>
 <body>
 <header><h1 id="title">NRCC Energy</h1><button id="homeBtn" hidden>Months</button><button id="outBtn" hidden>Sign out</button></header>
 <main id="app"><div class="card">Loading…</div></main>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
+<script src="map.js?v=2"></script>
 <script>
 const SUPA_URL = 'https://tlxljdgkimbcilvhoeji.supabase.co';
 const SUPA_KEY = 'sb_publishable_ZlFm2ADrcnUO0BKDq6qCiA_L0L-Wn8v';
@@ -221,14 +265,14 @@ async function monthView() {
   $('#title').textContent = monthLabel(state.month);
   app.innerHTML = '<div class="card">Loading…</div>';
   await loadMonth(state.month);
-  const tabs = [['report', 'Report'], ['pp', 'Power plant'], ['meters', 'Plant meters'], ['prod', 'Production'], ['events', 'Meter changes'], ['checks', 'Checks']];
+  const tabs = [['report', 'Report'], ['map', 'Energy map'], ['pp', 'Power plant'], ['meters', 'Plant meters'], ['prod', 'Production'], ['events', 'Meter changes'], ['checks', 'Checks']];
   const st = cache.month.status;
   app.innerHTML = `
     <div class="tabs">${tabs.map(([k, l]) => `<button class="${state.tab === k ? 'on' : ''}" data-t="${k}">${l}</button>`).join('')}</div>
     ${st === 'final' ? `<div class="lock">🔒 ${monthLabel(state.month)} is final — figures are locked as sent${cache.month.is_history ? ' (loaded from the old workbook)' : ''}. Changes need a logged reason.</div>` : ''}
     <div id="pane"></div>`;
   app.querySelectorAll('.tabs button').forEach(b => b.onclick = () => location.hash = `m/${state.month}/${b.dataset.t}`);
-  ({ report: reportTab, pp: ppTab, meters: metersTab, prod: prodTab, events: eventsTab, checks: checksTab })[state.tab]();
+  ({ report: reportTab, map: mapTab, pp: ppTab, meters: metersTab, prod: prodTab, events: eventsTab, checks: checksTab })[state.tab]();
 }
 
 // --- save one reading (save as you go) ---
