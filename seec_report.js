@@ -102,7 +102,8 @@ async function seecReport(P, yearArg) {
       <div class="sx-kpi"><span>Thermal KPI · kiln 1</span><b>${f2(R.thermal.k1)}</b><small>MMBTU per tonne of clinker${R.thermal.k1 === null ? ' · enter kiln 1 HFO below' : ' · LHV ' + R.thermal.lhvSource}</small></div>
       <div class="sx-kpi ${lossOk ? '' : 'bad'}"><span>Internal distribution loss</span><b>${pc(B_.lossPct, 2)}</b><small>SEEC limit 1% · ${lossOk ? 'within limit' : 'above limit — check meters'}</small></div>
       <div class="sx-kpi"><span>vs 2024 baseline</span><b>${ep ? pc(ep.spcImp) : '—'}</b><small>${ep ? (ep.spcImp >= 0 ? 'improvement' : 'worse than baseline') : 'enter the 2024 baseline below'}</small></div></div>
-    <div class="actions noprint"><button class="sec" id="xlsx">Download Excel (SEEC template order)</button><button class="sec" onclick="window.print()">Print</button></div></div>
+    <div class="actions noprint"><button class="sec" id="xlsx">Download Excel (SEEC template order)</button><button class="sec" id="audit" title="KPI traced to sections, meters, readings, production, rules and corrections">Audit pack (Excel)</button><button class="sec" onclick="window.print()">Print</button></div>
+    <p class="muted noprint">Audit pack: one file that traces every figure of this report back to the meter readings, production, calculation rules and logged corrections — for a SEEC audit.</p></div>
 
   <div class="card"><h2>Electrical KPI by section</h2>
     <div class="scroll"><table class="t stack sx-tab"><thead><tr><th>Section</th><th class="n">kWh</th><th class="n">Own SPC</th><th>Unit</th><th class="n">kWh/t cement</th></tr></thead><tbody>
@@ -149,6 +150,7 @@ async function seecReport(P, yearArg) {
       <tr><td>− Closing stock</td><td class="n">${fmt(R.rec.close)} t</td></tr><tr class="sub"><td>Difference (should be 0)</td><td class="n ${Math.abs(R.rec.diff) > 1 ? 'neg' : ''}">${fmt(R.rec.diff)} t</td></tr></tbody></table>` : '<p class="muted">Enter opening and closing clinker stock to run the reconciliation SEEC requires.</p>'}</div>`;
   $('#yrSel').onchange = e => { location.hash = `seec/report/${e.target.value}`; };
   $('#xlsx').onclick = () => seecExcel(R, year, Y, B);
+  $('#audit').onclick = async e => { const b = e.currentTarget; b.disabled = true; try { await seecAuditPack(year); } catch (err) { toast('Audit pack failed: ' + (err.message || err)); } finally { b.disabled = false; } };
   const save = async (yr, patch) => { const { data: cur } = await sb.from('seec_year').select('data').eq('year', yr).maybeSingle();
     await q(sb.from('seec_year').upsert({ year: yr, data: { ...(cur?.data || {}), ...patch } }, { onConflict: 'year' })); };
   const collect = sel => { const o = {}; let bad = false; P.querySelectorAll(`[${sel}]`).forEach(el => { const k = el.getAttribute(sel); let v = el.value.trim();

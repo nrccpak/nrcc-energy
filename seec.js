@@ -336,7 +336,7 @@ async function seecSeedDocs() {
   SEEC.seeded = true;
   const { data: have } = await sb.from('enms_file').select('id').like('doc_code', 'NRCC-EnMS-%').limit(1);
   if (have && have.length) return;
-  const docs = await fetch('seec_docs.json?v=2').then(r => r.json());
+  const docs = await fetch('seec_docs.json?v=3').then(r => r.json());
   const t = new Date(), review = `${t.getFullYear() + 1}-${String(t.getMonth() + 1).padStart(2, '0')}-${String(t.getDate()).padStart(2, '0')}`;
   const { error } = await sb.from('enms_file').insert(docs.map(d => ({ ...d, review_due: review, notes: 'Draft prepared for NRCC; review, adjust and approve.' })));
   if (error) return toast(error.message, 5000);
