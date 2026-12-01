@@ -149,6 +149,12 @@ button.mp-row{cursor:pointer}button.mp-row:hover,button.mp-row:focus-visible{bor
 @media (max-width:640px){.mp-top{grid-template-columns:1fr}.mp-big{text-align:left;font-size:26px}.mp-svg .t1{font-size:17px}.mp-svg .t2{font-size:15px}}
 @media print{.mp-search,.mp-seg,.mp-nav,.mp-flags summary::marker{display:none}.mp-flags[open] .mp-flag{break-inside:avoid}.mp-row{break-inside:avoid}}
 /* SEEC 50001 */
+.sx-doc{max-width:860px;margin-left:auto;margin-right:auto}.sx-dochead td{font-size:13px}.sx-dochead td:nth-child(odd){color:var(--mute);width:16%}
+.sx-doctitle{font-size:22px;margin:18px 0 6px}.sx-docbody{font-size:15px;line-height:1.6}.sx-docbody h3{font-size:16px;color:var(--brand);text-transform:none;letter-spacing:0;margin:18px 0 6px}
+.sx-docbody h4{font-size:15px;margin:14px 0 4px}.sx-docbody p{margin:8px 0;max-width:75ch}.sx-docbody li{margin:4px 0}.sx-doct{margin:8px 0}.sx-doct td{vertical-align:top}
+.sx-mono{font-family:ui-monospace,Consolas,monospace;font-size:13px;line-height:1.5}
+@media print{.sx-doc{border:0;max-width:none}.sx-docbody{font-size:11pt}}
+
 .sx-yr{min-width:120px}.sx-kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:10px;margin:12px 0}
 .sx-kpi{border:1px solid var(--line);border-radius:10px;padding:12px 14px;display:grid;gap:2px}.sx-kpi span{font-size:13px;font-weight:600}.sx-kpi b{font-size:30px;line-height:1.1;color:var(--brand);font-variant-numeric:tabular-nums}.sx-kpi small{color:var(--mute);font-size:12px}
 .sx-kpi.bad{border-color:#fda29b;background:var(--stopbg)}.sx-kpi.bad b{color:var(--stop)}
@@ -190,7 +196,7 @@ button.mp-row{cursor:pointer}button.mp-row:hover,button.mp-row:focus-visible{bor
 <main id="app"><div class="card">Loading…</div></main>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
 <script src="map.js?v=2"></script>
-<script src="seec.js?v=2"></script>
+<script src="seec.js?v=3"></script>
 <script src="seec_report.js?v=1"></script>
 <script>
 const SUPA_URL = 'https://tlxljdgkimbcilvhoeji.supabase.co';

@@ -48,6 +48,7 @@ async function seecLoad() {
     q(sb.from('seec_year').select('data').eq('year', 2024).maybeSingle())
   ]);
   SEEC = { tasks, st: Object.fromEntries(st.map(s => [s.task_no, s])), items, files, baseline: base?.data?.baseline || null };
+  if (seecCanEdit() && !SEEC.seeded) await seecSeedDocs();
 }
 
 async function seecView(h) {
@@ -57,7 +58,7 @@ async function seecView(h) {
   const parts = h.split('/');
   const sub = parts[1] || 'overview';
   const tabs = [['overview', 'Overview'], ['tasks', '25 tasks'], ['registers', 'Registers'], ['docs', 'Documents'], ['report', 'SEEC report']];
-  const cur = sub === 'task' ? 'tasks' : sub === 'reg' ? 'registers' : sub;
+  const cur = sub === 'task' ? 'tasks' : sub === 'reg' ? 'registers' : sub === 'doc' ? 'docs' : sub;
   app.innerHTML = topNav('seec') + `<div class="tabs">${tabs.map(([k, l]) => `<button class="${cur === k ? 'on' : ''}" onclick="location.hash='seec/${k}'">${l}</button>`).join('')}</div><div id="sx"></div>`;
   const P = $('#sx');
   if (sub === 'task') return seecTask(P, +parts[2]);
@@ -66,6 +67,7 @@ async function seecView(h) {
   if (sub === 'registers') return seecRegisters(P);
   if (sub === 'docs') return seecDocs(P);
   if (sub === 'report') return seecReport(P, parts[2]);
+  if (sub === 'doc') return seecDocView(P, +parts[2], parts[3] === 'edit');
   seecOverview(P);
 }
 
@@ -264,7 +266,7 @@ function seecFileTable(files) {
   return `<div class="scroll"><table class="t stack sx-tab"><thead><tr><th>Document</th><th>Type</th><th>Version</th><th>Status</th><th>Review due</th><th></th></tr></thead><tbody>
     ${files.map(f => `<tr><td data-l="Document"><b>${esc(f.doc_code || '')}</b> ${esc(f.title)}${f.task_no ? `<div class="muted">Task ${f.task_no}</div>` : ''}</td><td data-l="Type">${esc(f.doc_type || '')}</td><td data-l="Version">${esc(f.version || '')}</td>
       <td data-l="Status"><span class="pill sx-d-${f.status}">${f.status}</span>${f.approved_on ? `<div class="muted">${esc(f.approver || '')} ${seecDate(f.approved_on)}</div>` : ''}</td><td data-l="Review due">${seecDate(f.review_due)}</td>
-      <td>${f.storage_path || f.url ? `<button class="sec" data-open="${f.id}">Open</button>` : ''} ${seecCanEdit() ? `<button class="sec" data-fedit="${f.id}">Edit</button>` : ''}</td></tr>`).join('')}</tbody></table></div>`;
+      <td>${f.content ? `<button class="sec" onclick="location.hash='seec/doc/${f.id}'">Read</button> ` : ''}${f.storage_path || f.url ? `<button class="sec" data-open="${f.id}">${f.content ? 'Signed copy' : 'Open'}</button>` : ''} ${seecCanEdit() ? `<button class="sec" data-fedit="${f.id}">Edit</button>` : ''}</td></tr>`).join('')}</tbody></table></div>`;
 }
 function seecWireFiles(root) {
   root.querySelectorAll('[data-open]').forEach(b => b.onclick = async () => {
@@ -323,4 +325,76 @@ function seecDocForm(taskNo, itemId, f) {
     } catch (e) { toast(e.message || String(e), 5000); btn.disabled = false; btn.textContent = 'Save'; }
   };
   const a = $('#dArch'); if (a) a.onclick = async () => { await q(sb.from('enms_file').update({ archived: true }).eq('id', f.id)); toast('Archived'); seecView(location.hash.slice(1)); };
+}
+
+
+// ---------- controlled documents written in the app ----------
+async function seecSeedDocs() {
+  SEEC.seeded = true;
+  const { data: have } = await sb.from('enms_file').select('id').like('doc_code', 'NRCC-EnMS-%').limit(1);
+  if (have && have.length) return;
+  const docs = await fetch('seec_docs.json?v=1').then(r => r.json());
+  const t = new Date(), review = `${t.getFullYear() + 1}-${String(t.getMonth() + 1).padStart(2, '0')}-${String(t.getDate()).padStart(2, '0')}`;
+  const { error } = await sb.from('enms_file').insert(docs.map(d => ({ ...d, review_due: review, notes: 'Draft prepared for NRCC; review, adjust and approve.' })));
+  if (error) return toast(error.message, 5000);
+  SEEC.files = await q(sb.from('enms_file').select('*').eq('archived', false).order('id'));
+  toast(`${docs.length} draft EnMS documents added to the Documents register`);
+}
+function seecMd(md) {
+  const inl = t => esc(t).replace(/\*\*(.+?)\*\*/g, '<b>$1</b>').replace(/\*(.+?)\*/g, '<i>$1</i>');
+  const out = []; const L = md.split('\n'); let i = 0;
+  while (i < L.length) {
+    const l = L[i];
+    if (/^\s*$/.test(l)) { i++; continue; }
+    let m;
+    if ((m = l.match(/^(#{2,4})\s+(.*)/))) { const n = m[1].length; out.push(`<h${n + 1}>${inl(m[2])}</h${n + 1}>`); i++; continue; }
+    if (l.startsWith('|')) { const rows = []; while (i < L.length && L[i].startsWith('|')) { rows.push(L[i]); i++; }
+      const cells = r => r.replace(/^\||\|$/g, '').split('|').map(c => c.trim());
+      const body = rows.filter(r => !/^\|[\s\-:|]+\|$/.test(r));
+      out.push(`<table class="t sx-doct"><thead><tr>${cells(body[0]).map(c => `<th>${inl(c)}</th>`).join('')}</tr></thead><tbody>${body.slice(1).map(r => `<tr>${cells(r).map(c => `<td>${inl(c)}</td>`).join('')}</tr>`).join('')}</tbody></table>`); continue; }
+    if (/^\s*[-*]\s+/.test(l)) { const it = []; while (i < L.length && /^\s*[-*]\s+/.test(L[i])) { it.push(L[i].replace(/^\s*[-*]\s+/, '')); i++; } out.push(`<ul>${it.map(x => `<li>${inl(x)}</li>`).join('')}</ul>`); continue; }
+    if (/^\s*\d+\.\s+/.test(l)) { const it = []; while (i < L.length && /^\s*\d+\.\s+/.test(L[i])) { it.push(L[i].replace(/^\s*\d+\.\s+/, '')); i++; } out.push(`<ol>${it.map(x => `<li>${inl(x)}</li>`).join('')}</ol>`); continue; }
+    const para = []; while (i < L.length && L[i].trim() && !/^(#{2,4}\s|\||\s*[-*]\s|\s*\d+\.\s)/.test(L[i])) { para.push(L[i]); i++; }
+    out.push(`<p>${inl(para.join(' '))}</p>`);
+  }
+  return out.join('\n');
+}
+function seecDocHead(f) {
+  return `<table class="t sx-dochead"><tbody>
+    <tr><td>Document</td><td><b>${esc(f.doc_code || '')}</b></td><td>Version</td><td>${esc(f.version || '')}</td></tr>
+    <tr><td>Title</td><td>${esc(f.title)}</td><td>Status</td><td>${esc(f.status)}</td></tr>
+    <tr><td>Owner</td><td>${esc(f.owner || '')}</td><td>${f.status === 'approved' ? 'Approved by' : 'Approver'}</td><td>${esc(f.approver || '')}${f.status === 'approved' && f.approved_on ? ' · ' + seecDate(f.approved_on) : ''}</td></tr>
+    <tr><td>Organization</td><td>Northern Region Cement Company, Turaif</td><td>Next review</td><td>${seecDate(f.review_due)}</td></tr></tbody></table>`;
+}
+function seecDocView(P, id, edit) {
+  const f = SEEC.files.find(x => x.id === id); if (!f) { P.innerHTML = '<div class="card">Document not found.</div>'; return; }
+  const ed = seecCanEdit();
+  if (edit && ed) {
+    P.innerHTML = `<div class="card"><div class="sx-head"><h2>Edit ${esc(f.doc_code || '')} ${esc(f.title)}</h2></div>
+      <p class="muted">Simple formatting: <code>## Heading</code>, <code>- list item</code>, <code>1. numbered</code>, <code>**bold**</code>, tables with <code>| a | b |</code>. Raise the version number in the document details when you change an approved document.</p>
+      <textarea id="dTxt" rows="28" class="sx-mono">${esc(f.content || '')}</textarea>
+      <div class="actions"><button class="primary" id="dTxtSave">Save text</button><button class="sec" onclick="location.hash='seec/doc/${id}'">Cancel</button></div></div>`;
+    $('#dTxtSave').onclick = async () => {
+      const patch = { content: $('#dTxt').value };
+      if (f.status === 'approved') { patch.status = 'draft'; toast('Text changed — the document is back to draft until it is approved again'); }
+      await q(sb.from('enms_file').update(patch).eq('id', id)); seecView(`seec/doc/${id}`);
+    };
+    return;
+  }
+  P.innerHTML = `<div class="card sx-doc">
+    <div class="actions noprint"><button class="sec" onclick="location.hash='seec/docs'">‹ Documents</button><button class="sec" onclick="window.print()">Print</button><button class="sec" id="dWord">Download Word</button>
+      ${ed ? `<button class="sec" onclick="location.hash='seec/doc/${id}/edit'">Edit text</button><button class="sec" id="dMeta">Details and approval</button>` : ''}
+      ${f.storage_path || f.url ? `<button class="sec" data-open="${f.id}">Signed copy</button>` : ''}</div>
+    <div id="docForm"></div>
+    ${f.status !== 'approved' ? `<div class="mp-chk warn noprint">This document is a ${esc(f.status)}. It becomes valid when top management approves it (Details and approval).</div>` : ''}
+    ${seecDocHead(f)}<h2 class="sx-doctitle">${esc(f.title)}</h2><div class="sx-docbody">${seecMd(f.content || '')}</div></div>`;
+  $('#dWord').onclick = () => {
+    const html = `<html xmlns:o="urn:schemas-microsoft-com:office:office" xmlns:w="urn:schemas-microsoft-com:office:word"><head><meta charset="utf-8"><title>${esc(f.title)}</title>
+      <style>body{font-family:Calibri,Arial,sans-serif;font-size:11pt}table{border-collapse:collapse;width:100%;margin:6pt 0}td,th{border:1px solid #999;padding:4pt 6pt;vertical-align:top;font-size:10pt}th{background:#e8f0ec}h2{font-size:14pt;color:#0f5132}h3{font-size:12pt;color:#0f5132}</style></head>
+      <body>${seecDocHead(f)}<h2>${esc(f.title)}</h2>${seecMd(f.content || '')}</body></html>`;
+    const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob(['﻿', html], { type: 'application/msword' }));
+    a.download = `${f.doc_code || 'EnMS'} ${f.title} v${f.version || ''}.doc`; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 4000);
+  };
+  const m = $('#dMeta'); if (m) m.onclick = () => seecDocForm(f.task_no, f.item_id, f);
+  seecWireFiles(P);
 }

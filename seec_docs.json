@@ -1,0 +1,145 @@
+[
+{
+"doc_code": "NRCC-EnMS-POL-01",
+"title": "Energy policy",
+"doc_type": "Energy policy",
+"task_no": 5,
+"version": "0.1",
+"status": "draft",
+"owner": "Energy Team Leader",
+"approver": "Plant Manager",
+"content": "## Northern Region Cement Company — Energy Policy\n\nNorthern Region Cement Company (NRCC) produces clinker, gray cement and white cement at its Turaif plant and generates its own electricity in an on-site heavy fuel oil power plant. Energy is our largest controllable cost and our main environmental impact. Top management is committed to improving energy performance continually, through an energy management system that follows ISO 50001:2018 and the SEEC50001 Ready programme of the Saudi Energy Efficiency Center (SEEC).\n\n**NRCC commits to:**\n\n1. Continually improve energy performance and the energy management system (EnMS).\n2. Make the information and the resources needed to meet our energy objectives and targets available, including people, budget and metering.\n3. Comply with all applicable legal and other requirements related to energy efficiency, energy use and consumption, in particular the SEEC Energy Efficiency Framework for the cement sector.\n4. Set energy objectives and targets, review them at least once a year, and measure progress with energy performance indicators against the 2024 baseline.\n5. Support the purchase of energy-efficient products and services, and consider energy performance in the design of new, modified and renovated facilities, equipment and processes.\n6. Base energy decisions on measured, calibrated and documented data.\n7. Make every employee and contractor working for NRCC aware of this policy and of their role in improving energy performance.\n\nThis policy is communicated within NRCC, displayed at the plant, available to interested parties on request, and reviewed at every management review.\n\n| | Name | Position | Signature | Date |\n|---|---|---|---|---|\n| Approved by | | Plant Manager | | |\n| Issued by | | Energy Team Leader | | |"
+},
+{
+"doc_code": "NRCC-EnMS-SCO-01",
+"title": "EnMS scope and boundaries",
+"doc_type": "Scope and boundaries",
+"task_no": 3,
+"version": "0.1",
+"status": "draft",
+"owner": "Energy Team Leader",
+"approver": "Plant Manager",
+"content": "## Purpose\nThis statement defines which activities, facilities and energy types are covered by the NRCC energy management system (EnMS), and the narrower boundary used for the SEEC key performance indicators.\n\n## EnMS scope\nAll activities at the NRCC Turaif plant that use energy to produce clinker and cement:\n\n- Quarry and raw material crushing: limestone crushers 1 and 2, corrective crusher, additive (gypsum) crusher.\n- Line I: raw mill 1, kiln 1 with preheater, cooler and fans — gray clinker.\n- Line II: raw mill 2, kiln 2 — white clinker.\n- Cement grinding: cement mills 1 and 2, roller press.\n- Packing plant and dispatch.\n- Common services: workshops, offices, compressed air, water pumps.\n- The on-site power plant: diesel generator sets DG1–DG9 burning heavy fuel oil, and its auxiliaries (operated by the O&M contractor).\n\n## Physical boundary\nThe fence of the Turaif plant, including the power plant. The residential colony and the water treatment station are outside the EnMS scope; their supply is metered so it can be separated.\n\n## Energy types\n- Electricity: generated on site (future: imported from the SEC grid once the grid connection is in service).\n- Heavy fuel oil: kilns 1 and 2 and the power plant.\n- Diesel: vehicles and mobile equipment (outside the SEEC KPIs).\n\n## SEEC KPI boundary\nSEEC's KPIs cover energy from quarry to cement packing, with these exclusions:\n\n| KPI | Unit | Excluded |\n|---|---|---|\n| Specific power consumption | kWh per tonne of cement | Residential colony, water desalination/treatment, power-plant auxiliaries, white cement (all of Line II, white grinding and the white share of common services) |\n| Specific heat consumption | MMBTU per tonne of clinker, per kiln | Fuel for power generation, desalination, vehicles and white cement (kiln 2) |\n\nThe calculation method is documented in NRCC-EnMS-PRO-03 and in the SEEC rules of the NRCC Energy app.\n\n## Approval\n| | Name | Position | Signature | Date |\n|---|---|---|---|---|\n| Approved by | | Plant Manager | | |"
+},
+{
+"doc_code": "NRCC-EnMS-MAN-01",
+"title": "Energy manual",
+"doc_type": "Energy manual",
+"task_no": 16,
+"version": "0.1",
+"status": "draft",
+"owner": "Energy Team Leader",
+"approver": "Plant Manager",
+"content": "## Purpose\nThis manual gives an overview of the NRCC energy management system and shows where each requirement of ISO 50001:2018 and the SEEC50001 Ready programme is met.\n\n## Organization and context\nNRCC produces gray and white cement at Turaif and generates its own electricity. SEEC sets mandatory energy-efficiency KPIs for the cement sector for 2026–2030 with 2024 as the baseline year. NRCC follows the SEEC50001 Ready route: the 25 tasks are completed, the energy team leader and a senior management representative sign the self-declaration, and an Energy Performance Report is submitted every year.\n\n## Where the EnMS lives\nThe NRCC Energy app is the EnMS platform:\n\n| App area | Contents |\n|---|---|\n| Months | Monthly meter readings, production, meter changes, automatic checks, monthly energy report and Energy map |\n| Trends, Rules, History | EnPI trends, every calculation rule with its reason, change log of every correction |\n| SEEC 50001 → 25 tasks | Status, owner, required records and evidence of each task |\n| SEEC 50001 → Registers | Issues, legal requirements, team, risks, data plan, calibration, SEUs, opportunities, EnPIs, objectives, action plans, training, communication, controls, design, procurement, deviations, audits, management reviews, corrective actions, review schedule |\n| SEEC 50001 → Documents | This manual, the policy and all procedures (controlled) |\n| SEEC 50001 → SEEC report | SEEC KPIs, power balance, Energy Performance Report vs 2024 baseline |\n\n## Documents of the EnMS\n| Code | Title | Tasks |\n|---|---|---|\n| NRCC-EnMS-POL-01 | Energy policy | 5 |\n| NRCC-EnMS-SCO-01 | Scope and boundaries | 3 |\n| NRCC-EnMS-PRO-01 | Context, legal requirements and risks | 1, 2, 7 |\n| NRCC-EnMS-PRO-02 | Energy review, SEUs, EnPIs and baselines | 8, 9, 11 |\n| NRCC-EnMS-PRO-03 | Energy data, monitoring and SEEC reporting | 8, 20, 21 |\n| NRCC-EnMS-PRO-04 | Opportunities, objectives, targets and action plans | 10, 12, 13 |\n| NRCC-EnMS-PRO-05 | Competence, awareness and communication | 14, 15 |\n| NRCC-EnMS-PRO-06 | Control of documented information | 16 |\n| NRCC-EnMS-PRO-07 | Operational control, design and procurement | 17, 18, 19 |\n| NRCC-EnMS-PRO-08 | Internal audit | 22 |\n| NRCC-EnMS-PRO-09 | Management review | 23 |\n| NRCC-EnMS-PRO-10 | Nonconformity, corrective action and continual improvement | 24, 25 |\n\n## Roles\n| Role | Main responsibilities |\n|---|---|\n| Plant Manager (top management) | Approves the policy, scope, EnPIs, objectives and resources; chairs the management review; signs the SEEC declaration as senior management representative |\n| Energy Team Leader | Runs the EnMS, keeps this manual current, reports to top management, signs the SEEC declaration |\n| SEEC liaison | Submits the SEEC data report and Energy Performance Report, handles SEEC correspondence |\n| Energy team (Production, Electrical, Instrumentation, Power Plant, Mechanical, Laboratory, Procurement, Finance) | Monthly data, SEU control, improvement projects, competence |\n| Internal auditors | Audit the EnMS at least once a year |"
+},
+{
+"doc_code": "NRCC-EnMS-PRO-01",
+"title": "Context, legal requirements and risks",
+"doc_type": "Procedure",
+"task_no": 2,
+"version": "0.1",
+"status": "draft",
+"owner": "Energy Team Leader",
+"approver": "Plant Manager",
+"content": "## Purpose\nTo identify the issues, interested parties, legal requirements, risks and opportunities that affect NRCC's energy performance (Tasks 1, 2 and 7; ISO 50001 clauses 4.1, 4.2, 6.1, 9.1.2).\n\n## Responsibilities\n- Energy Team Leader: keeps the registers current and runs the yearly compliance evaluation.\n- SEEC liaison: follows SEEC publications and correspondence.\n- Energy team: proposes issues, risks and opportunities.\n\n## Procedure\n1. **Issues.** At least once a year, and when something major changes (new SEEC framework, grid connection, new line or major equipment, fuel supply changes), the energy team lists internal and external issues in the *Internal and external issues* register.\n2. **Interested parties and requirements.** List interested parties (SEEC, Ministry of Energy, SEC, shareholders, customers, the power plant O&M contractor, employees) and their requirements in the *Interested parties and legal requirements* register. Mark each as legal, contractual or voluntary and give the reference.\n3. **Access to requirements.** Keep current copies of the SEEC framework, the cement data reporting guidelines and the data collection template in the Documents register.\n4. **Compliance evaluation.** Every year before the SEEC report is due, evaluate compliance with each requirement and record the result and any action. Non-compliance is handled as a nonconformity (PRO-10). Summarise the results for the management review.\n5. **Risks and opportunities.** From the issues and requirements, record risks and opportunities in the *Risks and opportunities* register with likelihood, impact, planned action and how its effectiveness will be checked. Review the register at least once a year.\n\n## Records\nIssues register, interested parties and legal requirements register, compliance evaluation results, risks and opportunities register."
+},
+{
+"doc_code": "NRCC-EnMS-PRO-02",
+"title": "Energy review, SEUs, EnPIs and baselines",
+"doc_type": "Procedure",
+"task_no": 9,
+"version": "0.1",
+"status": "draft",
+"owner": "Energy Team Leader",
+"approver": "Plant Manager",
+"content": "## Purpose\nTo analyse energy use, select significant energy uses (SEUs), and define energy performance indicators (EnPIs) and energy baselines (EnBs) (Tasks 8, 9, 11; ISO 50001 clauses 6.3, 6.4, 6.5).\n\n## Energy review\nOnce a year, after the year's last month is final, the Energy Team Leader prepares the energy review from the NRCC Energy app:\n\n- Energy sources and their share: electricity (own generation), HFO to kilns, HFO to power plant, diesel.\n- Energy uses: the Energy map shows every feeder, substation and meter, and how each is allocated to a process.\n- Past and present use: monthly and yearly kWh and kWh/t per process (Trends and SEEC report).\n- Relevant variables: production tonnes, running hours, product mix (gray/white), clinker factor.\n- Estimate of next year's use from the production plan.\n- Prioritised improvement opportunities (PRO-04).\n\n## SEU selection criteria\nAn energy use is significant when **either**:\n\n1. it uses 5% or more of the site's electricity or fuel, **or**\n2. it has a considerable improvement potential identified in an energy audit or by the energy team.\n\nTypical SEUs: kiln 1 (fans, drive, preheater), raw mill 1 (mill and fan), the cement mills and roller press, Line II (raw mill 2, kiln 2), kiln 1 fuel, and the power plant (fuel to electricity). For each SEU record in the *SEUs* register: meters, share, relevant variables, people who affect it (by position), operating criteria and EnPI.\n\n## EnPIs\n| EnPI | Unit | Use |\n|---|---|---|\n| SEEC specific power consumption | kWh/t cement (white excluded) | SEEC KPI |\n| SEEC specific heat consumption, kiln 1 | MMBTU/t clinker | SEEC KPI |\n| Gray and white cement | kWh/t | Monthly report |\n| Process kWh/t (crushers, raw mills, kilns, cement mills) | kWh/t own product | SEU control |\n| Energy vs expected (yardstick) | % | Normalised process performance (fixed + variable model per process) |\n| Power plant auxiliaries and metering difference | % of generation | Distribution and loss control |\n\n## Baselines\n- SEEC baseline: calendar year **2024**, as reported to SEEC.\n- Process yardsticks: fixed + variable regression per process, kept in the app's Rules screen with the R² of each fit.\n\n## When a baseline is adjusted\nA baseline is adjusted only when: the scope or boundary changes; a major static factor changes (new or removed line, kiln or mill; grid connection; major motor replacement); the product definition changes; or SEEC instructs an adjustment. Every adjustment is approved by top management and recorded with its reason.\n\n## Approval\nEnPIs and baselines are approved by the Plant Manager and reviewed at each management review."
+},
+{
+"doc_code": "NRCC-EnMS-PRO-03",
+"title": "Energy data, monitoring and SEEC reporting",
+"doc_type": "Procedure",
+"task_no": 21,
+"version": "0.1",
+"status": "draft",
+"owner": "Energy Team Leader",
+"approver": "Plant Manager",
+"content": "## Purpose\nTo collect accurate energy data, monitor energy performance, respond to significant deviations and report to SEEC (Tasks 8, 20, 21; ISO 50001 clauses 6.6, 9.1).\n\n## Monthly data collection\n| Data | Source | Responsible | When |\n|---|---|---|---|\n| Generator and feeder kWh (DG1–DG9, BAO/BAA feeders) | Power plant meters | Chief Power Plant | Last day of month |\n| Plant meter readings (substations, sub-meters, pumps) | Plant meters (meter reading sheet) | Electrical Department | Last day of month |\n| Production tonnes and running hours | Production report / SAP / PCS 7 | Production | By the 5th |\n| Meter replacements, resets and rollovers | Electrical Department | Electrical Department | When they happen |\n\nReadings are entered in the NRCC Energy app, which recalculates the month, runs the automatic checks and keeps every change in the change log. A month is finalised only with no STOP item open.\n\n## Calculation method\nAll calculations, estimates (kW × running hours), shares (by running hours, 50% preheater, 75/25 utilities) and SEEC rules are documented in the app's Rules screen with reason and valid-from month. SEEC requires that any value not measured directly has its method, assumptions and reconciliation shown; the Rules screen and the Energy map are that evidence.\n\n## Meter accuracy\nMeters used for SEEC data are listed in the *Meter calibration* register with accuracy class, last and next calibration and certificate. Meters are calibrated at the interval recommended by the manufacturer or at least every three years. A feeder and its plant incomer must agree within ±3%; larger gaps are investigated.\n\n## Significant deviations\nA deviation is significant when any of these occurs:\n\n- an automatic check gives a STOP or WARNING;\n- a process uses more than its expected energy by the limit in the Rules screen;\n- the monthly SEEC kWh/t cement differs from the 12-month average by more than 10% without a known production reason;\n- a substation's sub-meters exceed the incomer by more than 1%;\n- internal distribution loss exceeds 1% (SEEC limit).\n\nEach significant deviation is investigated by the responsible department and recorded in the *Significant deviations* register with cause and response.\n\n## SEEC reporting\nEvery year the SEEC liaison prepares, from the SEEC report tab:\n\n1. the data collection template (section kWh, production, power balance, fuel and LHV, clinker reconciliation);\n2. the Energy Performance Report (EnPIs vs 2024 baseline);\n3. the annual Energy Improvement Plan (PRO-04);\n4. evidence of trainings and the energy audit.\n\nThe Energy Team Leader checks and the Plant Manager approves before submission.\n\n## Records\nMonthly data and reports in the app, calibration register, deviations register, SEEC submissions."
+},
+{
+"doc_code": "NRCC-EnMS-PRO-04",
+"title": "Opportunities, objectives, targets and action plans",
+"doc_type": "Procedure",
+"task_no": 13,
+"version": "0.1",
+"status": "draft",
+"owner": "Energy Team Leader",
+"approver": "Plant Manager",
+"content": "## Purpose\nTo identify and rank improvement opportunities, set objectives and targets, and run action plans (Tasks 10, 12, 13; ISO 50001 clauses 6.2, 6.3 d).\n\n## Identifying opportunities\nSources: energy audits (including the third-party audit SEEC requires), the energy review, deviations, suggestions from staff, supplier proposals and benchmarking. Each opportunity is recorded in the *Improvement opportunities* register with estimated saving (kWh, MMBTU and SAR per year), investment, priority and status.\n\n## Prioritising\nOpportunities are scored by the energy team:\n\n| Criterion | Weight |\n|---|---|\n| Energy saving (kWh or MMBTU per year) | 40% |\n| Simple payback | 30% |\n| Effect on the SEEC KPIs | 20% |\n| Ease and risk of implementation | 10% |\n\nThe list is updated at least every year and after major changes. The register is NRCC's annual Energy Improvement Plan for SEEC.\n\n## Objectives and targets\nEvery year the energy team proposes objectives and targets based on the SEEC 2030 targets, the SEUs, the legal requirements and the ranked opportunities. Each target has an EnPI, a baseline value, a target value and a date. The Plant Manager approves them; they are recorded in the *Objectives and targets* register and communicated to the energy team and the departments concerned.\n\n## Action plans\nFor each selected project the energy team appoints a project leader and records in the *Action plans* register: activities, resources and budget, start and finish, responsible persons, expected saving and **how the saving will be verified** (measured before and after, normalised for production). Progress is reviewed at energy team meetings. After completion the actual saving is recorded and compared with the expected saving."
+},
+{
+"doc_code": "NRCC-EnMS-PRO-05",
+"title": "Competence, awareness and communication",
+"doc_type": "Procedure",
+"task_no": 14,
+"version": "0.1",
+"status": "draft",
+"owner": "Energy Team Leader",
+"approver": "Plant Manager",
+"content": "## Purpose\nTo make sure people whose work affects energy performance are competent and aware, and to control internal and external communication on energy (Tasks 14, 15; ISO 50001 clauses 7.2–7.4).\n\n## Competence\n1. Department heads define the energy competence needed for positions that affect SEUs (operators of kilns, mills and the power plant, maintenance, data owners, internal auditors).\n2. Gaps are closed by training, coaching or reassignment; contractors through contract terms and site induction.\n3. **SEEC requirement:** at least two staff complete a recognised certified energy training (CEM, CIEP or equivalent) every year.\n4. All training is recorded in the *Competence and training* register with certificate and an effectiveness check.\n\n## Awareness\nEvery employee and contractor working in SEU areas is made aware of the energy policy, the energy performance of their area, how their work affects it, and the benefits of improvement — at induction and at least once a year (toolbox talks, notice boards).\n\n## Internal communication\n| Topic | Audience | Method | Frequency | By |\n|---|---|---|---|---|\n| Monthly energy report and KPIs | Management, energy team | App report and email | Monthly | Energy Team Leader |\n| SEU performance and deviations | Operators, supervisors | Shift meetings, notice boards | Monthly | Department heads |\n| Objectives, targets, projects | All staff | Notice boards, meetings | Yearly / on change | Energy team |\n| Suggestions | Anyone | Suggestion log in the app | Continuous | Energy team |\n\nEvery suggestion receives a response, recorded in the *Suggestions* register.\n\n## External communication\nNRCC communicates on energy externally only through the SEEC liaison (SEEC submissions) or as decided by top management. External communications are recorded in the *Awareness and communication* register."
+},
+{
+"doc_code": "NRCC-EnMS-PRO-06",
+"title": "Control of documented information",
+"doc_type": "Procedure",
+"task_no": 16,
+"version": "0.1",
+"status": "draft",
+"owner": "Energy Team Leader",
+"approver": "Plant Manager",
+"content": "## Purpose\nTo control EnMS documents and records (Task 16; ISO 50001 clause 7.5).\n\n## Documents\n- Every EnMS document has a code (NRCC-EnMS-POL/SCO/MAN/PRO/FRM-nn), title, version, owner, approver, approval date and next review date in the Documents register of the app.\n- Drafts are marked *draft*. A document becomes *approved* only with the approver's name and date; a signed scan can be attached.\n- Documents are reviewed at least every year. A changed document gets a new version number; the previous version is marked *obsolete* and kept.\n- Only the approved version in the app is valid. Printed copies are uncontrolled.\n\n## Records\n- Records (meter readings, reports, registers, minutes, certificates, audit and review records) are kept in the app or attached to it.\n- Every change to data and registers is logged with user, time, old and new value.\n- Records are kept for at least the SEEC cycle (2026–2030) plus five years, and are never deleted; entries are archived instead.\n\n## Access\nOnly authorised users can enter or change data (admin and entry roles). Other users can view."
+},
+{
+"doc_code": "NRCC-EnMS-PRO-07",
+"title": "Operational control, design and procurement",
+"doc_type": "Procedure",
+"task_no": 17,
+"version": "0.1",
+"status": "draft",
+"owner": "Energy Team Leader",
+"approver": "Plant Manager",
+"content": "## Purpose\nTo operate and maintain SEUs to defined criteria and to consider energy performance in design and procurement (Tasks 17, 18, 19; ISO 50001 clauses 8.1–8.3).\n\n## Operational control\n1. For each SEU the responsible department records the critical parameters and operating and maintenance criteria in the *Operational controls* register (for example: kiln ID fan speed and O2, mill load and separator speed, compressed-air pressure, generator load sharing and fuel quality).\n2. Criteria are included in operating instructions and preventive maintenance plans (SAP PM).\n3. Planned changes that may affect an SEU (process, equipment, settings) are reviewed by the energy team before implementation.\n4. Outsourced SEU processes — in particular the power plant operated by the O&M contractor — are controlled through contract terms, monthly performance reports (fuel consumption, auxiliaries, availability) and periodic review.\n\n## Design\nFor new, modified or renovated facilities, equipment and processes that can significantly affect energy performance (for example the SEC grid connection, solar plant, crusher motor upgrade, VFDs), the project team considers energy performance and improvement opportunities and records the energy considerations and decisions in the *Energy in design* register.\n\n## Procurement\n1. When buying energy-using products, equipment or services that affect an SEU, the requester states energy-efficiency requirements in the specification and tells suppliers that energy performance is part of the evaluation.\n2. Significant purchases are evaluated on life-cycle cost, not only purchase price.\n3. Energy supply (HFO, diesel, grid electricity) is bought to defined quality specifications.\n4. Such purchases are recorded in the *Energy in procurement* register with the PR/PO reference."
+},
+{
+"doc_code": "NRCC-EnMS-PRO-08",
+"title": "Internal audit",
+"doc_type": "Procedure",
+"task_no": 22,
+"version": "0.1",
+"status": "draft",
+"owner": "Energy Team Leader",
+"approver": "Plant Manager",
+"content": "## Purpose\nTo check, at planned intervals, that the EnMS meets ISO 50001, the SEEC50001 Ready requirements and NRCC's own procedures, and that it is effective (Task 22; ISO 50001 clause 9.2).\n\n## Programme\n- The Energy Team Leader is the audit programme manager.\n- Every element of the EnMS (all 25 tasks) is audited at least once a year, and always before the SEEC self-declaration is signed.\n- Auditors are trained in ISO 50001 / the 50001 Ready guidance and do not audit their own work.\n\n## Steps\n1. Prepare an audit plan: scope, criteria, auditors, dates.\n2. Audit by interview, observation and records, using the 25-task checklists in the app.\n3. Record positive findings and nonconformities; each nonconformity is raised in the *Nonconformities and corrective actions* register (PRO-10).\n4. Report the results to top management within two weeks and record the audit in the *Audits* register.\n5. Track audit results over time as an input to the management review.\n\n## SEEC energy audit\nThe third-party energy audit SEEC requires (covering at least 90% of the plant's energy) is also recorded in the *Audits* register with its coverage and findings; its recommendations go into the improvement opportunities register."
+},
+{
+"doc_code": "NRCC-EnMS-PRO-09",
+"title": "Management review",
+"doc_type": "Procedure",
+"task_no": 23,
+"version": "0.1",
+"status": "draft",
+"owner": "Energy Team Leader",
+"approver": "Plant Manager",
+"content": "## Purpose\nTo have top management review the EnMS and energy performance at planned intervals (Task 23; ISO 50001 clause 9.3).\n\n## Frequency and participants\nAt least once a year, and before the SEEC self-declaration is signed. Chaired by the Plant Manager with the Energy Team Leader and the energy team.\n\n## Inputs\n1. Status of actions from previous reviews.\n2. Changes in issues, risks and opportunities, and legal requirements.\n3. EnMS performance: nonconformities and corrective actions, monitoring results, audit results, compliance evaluation.\n4. The energy policy.\n5. Achievement of objectives and targets.\n6. Energy performance and EnPIs vs baselines (SEEC report and Energy Performance Report).\n7. Status of action plans.\n8. Opportunities for improvement, including competence.\n\n## Outputs\nDecisions on the energy policy, EnPIs and baselines, objectives, targets and action plans, actions where targets are not met, resources, other EnMS changes, and the conclusion whether the EnMS is suitable, adequate, effective and aligned with NRCC's direction.\n\n## Record\nDate, participants and positions, inputs covered, decisions, assigned actions with owners and dates, and the conclusion — in the *Management reviews* register, with the signed minutes attached."
+},
+{
+"doc_code": "NRCC-EnMS-PRO-10",
+"title": "Nonconformity, corrective action and continual improvement",
+"doc_type": "Procedure",
+"task_no": 24,
+"version": "0.1",
+"status": "draft",
+"owner": "Energy Team Leader",
+"approver": "Plant Manager",
+"content": "## Purpose\nTo correct nonconformities, remove their causes and keep improving the EnMS and energy performance (Tasks 24, 25; ISO 50001 clauses 10.1, 10.2).\n\n## Nonconformity and corrective action\n1. Anyone who finds a nonconformity (audit finding, failed requirement, uncontrolled deviation, missed target or record) reports it to the Energy Team Leader, who records it in the *Nonconformities and corrective actions* register.\n2. Immediate correction is taken and its impact assessed.\n3. The owner finds the root cause (for example the five-whys method) and decides the corrective action, with due date.\n4. After implementation, effectiveness is reviewed; the item is closed only when the cause is removed.\n5. EnMS documents changed as a result are updated under PRO-06.\n6. Trends of nonconformities are reported to the management review.\n\n## Continual improvement\n- The *Review and update schedule* register lists every EnMS element with its owner, interval, last and next review.\n- The EnMS is linked to change management: major changes (scope, equipment, grid connection) trigger an update of the energy review, SEUs, EnPIs and baselines.\n- Energy performance improvement is reported to top management monthly (energy report) and yearly (Energy Performance Report)."
+}
+]
